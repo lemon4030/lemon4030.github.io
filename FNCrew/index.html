@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>150円でフォトナクルーを受け取る手順</title>
+<meta name="claude:search" content="Xbox Game Pass Ultimateの初回オファーでフォートナイトクルーを受け取る手順をまとめた日本語の紹介ページ。バンドルカードの招待コードとダウンロードリンク付き。">
+<style>
+:root{color-scheme:light;--bg:#eef0ff;--card:#fff;--ink:#17153b;--sub:#56547a;--main:#4a2fd6;--on:#fff;--pop:#ffe14d;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#120f2e;--card:#1e1a45;--ink:#f2f1ff;--sub:#bbb8e0;--main:#8f7bff;--on:#120f2e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#120f2e;--card:#1e1a45;--ink:#f2f1ff;--sub:#bbb8e0;--main:#8f7bff;--on:#120f2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:34rem;margin:auto;padding:24px 16px}
+h1{font-size:2rem;line-height:1.35;margin:0 0 8px}
+.price{display:inline-block;background:var(--pop);color:#17153b;padding:0 .25em;transform:rotate(-2deg)}
+p{margin:6px 0}small,.note{color:var(--sub);font-size:.875rem}
+ol{padding:0;list-style:none;counter-reset:s}
+li{counter-increment:s;background:var(--card);border-radius:12px;padding:16px;margin:12px 0}
+h2{font-size:1.1rem;margin:0 0 4px}
+h2::before{content:counter(s) ". ";color:var(--main)}
+.code{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+code{font-size:1.5rem;font-weight:700;border:2px dashed var(--main);border-radius:8px;padding:2px 12px;user-select:all}
+button,a.btn{font:inherit;font-weight:700;background:var(--main);color:var(--on);border:0;border-radius:8px;padding:8px 16px;text-decoration:none;cursor:pointer}
+a.btn{display:block;text-align:center}
+header{background:linear-gradient(135deg,#4a2fd6,#b02fbf);color:#fff;border-radius:20px;padding:24px 18px;text-align:center}
+header .note{color:#fff}
+li{border:2px solid var(--main);box-shadow:0 5px 0 var(--main)}
+li{margin:18px 0}
+button:active,a.btn:active{transform:translateY(2px)}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>🎮<span class="price">150円</span>で<br>フォトナクルーをGET✨</h1>
+<p class="note">⚠️ 150円は対象者限定で、時期によって変わります。購入画面の金額を確認してください。</p>
+</header>
+<p>🎁 クルーの特典：限定コスチュームなどのクルーパック、バトルパスなどの各種パス、毎月1,000 V-Bucks</p>
+<ol>
+<li><h2>💳 支払いの準備</h2>
+<p>バンドルカードを作り、招待コードを入れて登録して、150円以上チャージします。チャージするとお互いに200円もらえます🎁</p>
+<div class="code"><code id="c">pbywnf</code><button id="b" type="button">📋 コードをコピー</button></div>
+<a class="btn" href="https://vandle.go.link/?adj_t=14goie0i" target="_blank" rel="noopener">📲 バンドルカードをダウンロード</a></li>
+<li><h2>🔗 アカウントを連携</h2><p>Xboxアカウントを作り、Epicアカウントと連携します。</p></li>
+<li><h2>✨ Game Pass Ultimateに加入</h2><p>金額を確認し、支払い方法の「クレジットカード」にバンドルカードの番号を入力します。</p><p class="note">購入が完了するまで、カードは一時停止しないでください。Visaプリペイドのため、通らない場合もあります。</p></li>
+<li><h2>🎉 受け取り</h2><p>Xbox本体かXbox Cloud Gaming（xCloud）でフォートナイトを起動します。</p></li>
+<li><h2>🛑 自動更新オフとカードの一時停止</h2><p>Game Passの定期購入をオフにしてから、バンドルカードを一時停止します。</p><p class="note">カードを止めるだけでは解約になりません。両方行ってください。</p></li>
+</ol>
+<small>👨‍👩‍👧 招待コードを使った紹介ページです。未成年の方は保護者に相談してください。</small>
+</main>
+<script>
+document.getElementById('b').onclick=function(){
+  var b=this;
+  navigator.clipboard.writeText('pbywnf').then(function(){b.textContent='コピーしました'},function(){
+    var r=document.createRange();r.selectNodeContents(document.getElementById('c'));
+    var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='長押しでコピーしてください';
+  });
+};
+</script>
+</body>
+</html>
