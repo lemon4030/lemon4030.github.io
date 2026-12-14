@@ -96,12 +96,21 @@
     }
 
     .info-list li {
-      padding: 10px 0;
+      padding: 12px 0;
       border-bottom: 1px dashed var(--border-color);
     }
 
     .info-list li:last-child {
       border-bottom: none;
+    }
+
+    .dm-notice {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 8px;
+      font-size: 0.95rem;
     }
 
     .btn-link {
@@ -129,7 +138,7 @@
       border: 1px solid #c7d2fe;
       border-radius: 8px;
       padding: 14px 18px;
-      margin-top: 12px;
+      margin-top: 10px;
       font-family: monospace, sans-serif;
       font-size: 1.05rem;
       font-weight: 600;
@@ -197,7 +206,7 @@
       </div>
 
       <div class="info-card">
-        <h2>移行先サービスおよび新連絡先のご案内</h2>
+        <h2>移行先サービスおよびDM継続のご案内</h2>
         <ul class="info-list">
           <li><strong>移行期限：</strong>2026年12月31日</li>
           <li><strong>移行後のサービス名・登録先：</strong>Fluxer（https://fluxer.com/）</li>
@@ -207,11 +216,14 @@
               <span id="username-text">lemon#5606</span>
               <button type="button" class="copy-btn" onclick="copyUsername()">IDをコピー</button>
             </div>
+            <div class="dm-notice">
+              今後とも私とDM（ダイレクトメッセージ）でのやり取りを続けたい方は、上記サービスにご登録のうえ、こちらのアカウントにて引き続きご連絡をお願いいたします。
+            </div>
           </li>
           <li>
-            <strong>サービスアクセスURL：</strong><br>
+            <strong>サービス登録・アクセスURL：</strong><br>
             <a href="https://fluxer.com/" target="_blank" rel="noopener noreferrer" class="btn-link">
-              https://fluxer.com/ へ移動する
+              https://fluxer.com/ へ移動して登録する
             </a>
           </li>
         </ul>
