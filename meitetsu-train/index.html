@@ -743,12 +743,12 @@
   <p>権利侵害・誤情報・表示の修正に関するご指摘がありましたら、管理者までご連絡ください。内容を確認のうえ、速やかに修正・削除対応します。本ページの表示は正確性・完全性を保証するものではなく、実際の乗車判断は公式情報でご確認ください。</p>
 </footer>
 
-<!-- 時刻表データは data.txt から読み込みます -->
+<!-- 時刻表データは data.json から読み込みます -->
 <script>(() => {
   'use strict';
   const $ = id => document.getElementById(id);
   // ===== 電車番号検索 =====
-  // 時刻表データは data.txt（圧縮データ）から読み込み、ブラウザ内で復号します
+  // 時刻表データは data.json（JSONファイル）から読み込みます
   let tnData = null, tnLoading = null, tnIndex = null;
   const TN_TYPE_CLASS = { '快速特急': 'rl', '特急': 'lt', 'ミュースカイ': 'mu', 'μＳ': 'mu', '急行': 'ex', '準急': 'se', '快特': 'rl', '快急': 'kk', '普通': 'lo' };
   const TN_EXAMPLES = ['571', '551', '641F', '600A', '855', '510'];
@@ -778,29 +778,14 @@
     });
     return { byFull, byDigits };
   }
-  const TN_DATA_URL = './data.txt';
-  async function tnDecodeDataText(text) {
-    // base64 → gzip解凍 → UTF-8文字列（JSON）
-    const clean = String(text || '').replace(/\s+/g, '');
-    const bin = atob(clean);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    if (typeof DecompressionStream === 'undefined') {
-      throw new Error('このブラウザは圧縮データの展開に対応していません');
-    }
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const buf = await new Response(stream).arrayBuffer();
-    return new TextDecoder('utf-8').decode(buf);
-  }
+  const TN_DATA_URL = './data.json';
   function tnLoadData() {
     if (tnData) return Promise.resolve(tnData);
     if (tnLoading) return tnLoading;
     tnLoading = fetch(TN_DATA_URL, { cache: 'no-cache' })
-      .then(async res => {
+      .then(res => {
         if (!res.ok) throw new Error('データの読み込みに失敗しました（HTTP ' + res.status + '）');
-        const text = await res.text();
-        const jsonText = await tnDecodeDataText(text);
-        return JSON.parse(jsonText);
+        return res.json();
       })
       .then(j => {
         if (!j || !Array.isArray(j.groups)) throw new Error('データ形式が不正です（groups がありません）');
@@ -812,7 +797,7 @@
       .catch(err => {
         // file:// で開いた場合は fetch が失敗するため、案内を表示する
         if (window.location.protocol === 'file:') {
-          throw new Error('データファイルを読み込めませんでした。ブラウザで file:// のまま開くと外部データは読み込まれません。ローカルサーバー（python3 -m http.server）経由、またはWebサーバーにHTMLとデータファイル（data.txt）を同じフォルダに置いて開いてください。');
+          throw new Error('データファイルを読み込めませんでした。ブラウザで file:// のまま開くと外部データは読み込まれません。ローカルサーバー（python3 -m http.server）経由、またはWebサーバーにHTMLとデータファイル（data.json）を同じフォルダに置いて開いてください。');
         }
         throw err;
       })
