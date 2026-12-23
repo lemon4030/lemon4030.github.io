@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="名鉄 電車番号・駅間検索（非公式）">
 <meta property="og:title" content="名鉄 電車番号・駅間検索（非公式）">
 <meta property="og:description" content="公式「路線別時刻表」2026年3月14日改正版をもとにした電車番号検索・駅間検索。始発駅・途中種別変更・路線直通・両数目安も表示します。">
-<meta property="og:image" content="./ogp.png">
+<meta property="og:image" content="https://lemon4030.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="名鉄 電車番号・駅間検索（非公式）">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="名鉄 電車番号・駅間検索（非公式）">
 <meta name="twitter:description" content="公式「路線別時刻表」2026年3月14日改正版をもとにした電車番号検索・駅間検索。始発駅・途中種別変更・路線直通・両数目安も表示します。">
-<meta name="twitter:image" content="./ogp.png">
+<meta name="twitter:image" content="https://lemon4030.github.io/og-image.png">
 <style>
 :root {
     --bg: #eef1f6;
@@ -743,12 +743,12 @@
   <p>権利侵害・誤情報・表示の修正に関するご指摘がありましたら、管理者までご連絡ください。内容を確認のうえ、速やかに修正・削除対応します。本ページの表示は正確性・完全性を保証するものではなく、実際の乗車判断は公式情報でご確認ください。</p>
 </footer>
 
-<!-- 時刻表データは trains_data.json から読み込みます -->
+<!-- 時刻表データは data.json から読み込みます -->
 <script>(() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  // ===== 電車番号検索（公式時刻表PDF由来データ） =====
-  // 時刻表データは trains_data.json（JSONファイル）から読み込みます
+  // ===== 電車番号検索 =====
+  // 時刻表データは data.json（JSONファイル）から読み込みます
   let tnData = null, tnLoading = null, tnIndex = null;
   const TN_TYPE_CLASS = { '快速特急': 'rl', '特急': 'lt', 'ミュースカイ': 'mu', 'μＳ': 'mu', '急行': 'ex', '準急': 'se', '快特': 'rl', '快急': 'kk', '普通': 'lo' };
   const TN_EXAMPLES = ['571', '551', '641F', '600A', '855', '510'];
@@ -778,13 +778,13 @@
     });
     return { byFull, byDigits };
   }
-  const TN_DATA_URL = './trains_data.json';
+  const TN_DATA_URL = './data.json';
   function tnLoadData() {
     if (tnData) return Promise.resolve(tnData);
     if (tnLoading) return tnLoading;
     tnLoading = fetch(TN_DATA_URL, { cache: 'no-cache' })
       .then(res => {
-        if (!res.ok) throw new Error('trains_data.json の読み込みに失敗しました（HTTP ' + res.status + '）');
+        if (!res.ok) throw new Error('データの読み込みに失敗しました（HTTP ' + res.status + '）');
         return res.json();
       })
       .then(j => {
@@ -797,7 +797,7 @@
       .catch(err => {
         // file:// で開いた場合は fetch が失敗するため、案内を表示する
         if (window.location.protocol === 'file:') {
-          throw new Error('JSONファイルを読み込めませんでした。ブラウザで file:// のまま開くと外部JSONは読み込まれません。ローカルサーバー（python3 -m http.server）経由、またはWebサーバーにHTMLとtrains_data.jsonを同じフォルダに置いて開いてください。');
+          throw new Error('JSONファイルを読み込めませんでした。ブラウザで file:// のまま開くと外部JSONは読み込まれません。ローカルサーバー（python3 -m http.server）経由、またはWebサーバーにHTMLとデータファイル（data.json）を同じフォルダに置いて開いてください。');
         }
         throw err;
       })
@@ -1311,15 +1311,6 @@
       const range = r ? (r.firstTime + '発 〜 ' + r.lastTime + '着') : '時刻データなし';
       foot.append(document.createTextNode('この時刻表での運行区間: ' + range + ' · '));
     }
-    const seenUrl = new Set();
-    chain.forEach(h => {
-      if (!h.g.url || seenUrl.has(h.g.url)) return;
-      seenUrl.add(h.g.url);
-      const a = document.createElement('a'); a.href = h.g.url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = chain.length > 1 ? ('公式PDFで確認（' + h.g.line + '）') : '公式PDFで確認';
-      foot.append(document.createTextNode(' '));
-      foot.append(a);
-    });
     card.append(foot);
     return card;
   }
