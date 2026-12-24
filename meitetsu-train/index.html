@@ -693,7 +693,7 @@
     <div class="tn-examples" id="tnExamples"></div>
     <div class="tn-hint">
       時刻表の「列車番号」欄で検索します。英字（A・C・E・F・G）は省略しても、数字だけでも検索できます。
-      例えば <strong>641</strong> と入力すると 641F などの候補も含めて表示します。同じ番号が平日・土休日や上下で存在する場合は、条件に合わせて絞り込みます。本線から犬山線・津島線・西尾線などへ直通する列車は、共通駅の時刻が一致する区間を1件にまとめて表示します（「路線直通」バッジ付き）。
+      例えば <strong>641</strong> と入力すると 641F などの候補も含めて表示します。同じ番号が平日・土休日や上下で存在する場合は、条件に合わせて絞り込みます。路線名は略称表示（名古屋本線→本線、犬山線→犬山など）で、同じ番号の別路線を区別できます。本線から犬山線・津島線・西尾線などへ直通する列車は、共通駅の時刻が一致する区間を1件にまとめて表示します（「路線直通」バッジ付き）。
     </div>
     <div class="tn-meta" id="tnMeta"></div>
   </div>
@@ -881,6 +881,21 @@
   function tnTimeLabel(arr, dep) {
     if (arr && dep && arr !== dep) return arr + '着 / ' + dep + '発';
     return dep || arr || '';
+  }
+  // 検索結果で使う路線略称。内部データは正式名称のまま保持する。
+  const TN_LINE_ALIASES = Object.freeze({
+    '名古屋本線': '本線', '犬山線': '犬山', '各務原線': '各務原',
+    '常滑線': '常滑', '空港線': '空港', '河和線': '河和', '知多新線': '知多新',
+    '小牧線': '小牧', '地下鉄上飯田線': '上飯田', '津島線': '津島', '尾西線': '尾西',
+    '竹鼻線': '竹鼻', '羽島線': '羽島', '広見線': '広見', '西尾線': '西尾',
+    '蒲郡線': '蒲郡', '豊川線': '豊川', '瀬戸線': '瀬戸', '三河線': '三河',
+    '築港線': '築港', '豊田線': '豊田', '地下鉄鶴舞線': '鶴舞'
+  });
+  function tnDisplayLine(line) {
+    return String(line || '').split('・').map(part => {
+      const name = part.trim();
+      return TN_LINE_ALIASES[name] || name;
+    }).join('・');
   }
 
   // ===== 路線をまたぐ直通列車の接合 =====
@@ -1295,10 +1310,12 @@
       badges.append(thBadge);
     }
     const sub = document.createElement('div'); sub.className = 'tn-subline';
+    const rawLines = chain.length > 1 ? model.lines : [first.g.line];
+    sub.title = '元の時刻表区分: ' + rawLines.join(' → ');
     if (chain.length > 1) {
-      sub.textContent = model.lines.join(' → ') + (model.rev ? ' · ' + model.rev : '');
+      sub.textContent = '路線: ' + rawLines.map(tnDisplayLine).join(' → ') + (model.rev ? ' · ' + model.rev : '');
     } else {
-      sub.textContent = first.g.line + (first.g.dir ? '（' + first.g.dir + '）' : '') + (first.g.rev ? ' · ' + first.g.rev : '');
+      sub.textContent = '路線: ' + tnDisplayLine(first.g.line) + (first.g.dir ? '（' + first.g.dir + '）' : '') + (first.g.rev ? ' · ' + first.g.rev : '');
     }
     head.append(numEl, typeEl, headline, originEl, badges, sub);
     card.append(head);
@@ -1345,7 +1362,7 @@
     if (chain.length > 1) {
       const segTexts = chain.map(h => {
         const r = tnSegRange(h.g, h.t);
-        return r ? (h.g.line + '（' + r.firstName + ' ' + r.firstTime + '発〜' + r.lastName + ' ' + r.lastTime + '着）') : h.g.line;
+        return r ? (tnDisplayLine(h.g.line) + '（' + r.firstName + ' ' + r.firstTime + '発〜' + r.lastName + ' ' + r.lastTime + '着）') : tnDisplayLine(h.g.line);
       });
       foot.append(document.createTextNode('直通運行区間: ' + segTexts.join(' → ') + ' · '));
     } else {
@@ -1734,7 +1751,8 @@
     }
     head.append(t1, arrow, t2, dur, numEl, typeEl, destEl, originEl, badges);
     const sub = document.createElement('div'); sub.className = 'seg-sub';
-    sub.textContent = fromName + '発 → ' + toName + '着 · ' + r.lines.join(' → ') +
+    sub.title = '元の時刻表区分: ' + r.lines.join(' → ');
+    sub.textContent = fromName + '発 → ' + toName + '着 · 路線: ' + r.lines.map(tnDisplayLine).join(' → ') +
       (r.origin ? ' · 始発 ' + r.origin + (r.originTime ? ' ' + r.originTime + '発' : '') : '');
     const foot = document.createElement('div'); foot.className = 'seg-foot';
     const detailBtn = document.createElement('button'); detailBtn.type = 'button';
