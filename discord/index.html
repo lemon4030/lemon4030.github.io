@@ -1,256 +1,366 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026年から2027年へのDiscord継続およびサービス移行のお知らせ</title>
-  <style>
-    :root {
-      --bg-color: #f4f5f7;
-      --card-bg: #ffffff;
-      --text-main: #2b2d31;
-      --text-sub: #5c5e66;
-      --accent: #5865f2;
-      --accent-hover: #4752c4;
-      --border-color: #e3e5e8;
-      --alert-bg: #fef2f2;
-      --alert-border: #f87171;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.75;
-      padding: 24px 16px;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-      padding: 40px 32px;
-    }
-
-    .header {
-      border-bottom: 2px solid var(--border-color);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
-    }
-
-    .date {
-      font-size: 0.875rem;
-      color: var(--text-sub);
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--text-main);
-    }
-
-    p {
-      margin-bottom: 16px;
-    }
-
-    .highlight-box {
-      background-color: var(--alert-bg);
-      border-left: 4px solid var(--alert-border);
-      padding: 16px 20px;
-      border-radius: 6px;
-      margin: 24px 0;
-    }
-
-    .highlight-box strong {
-      display: block;
-      margin-bottom: 4px;
-      color: #b91c1c;
-    }
-
-    .info-card {
-      background-color: #f8f9fa;
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 20px;
-      margin: 24px 0;
-    }
-
-    .info-card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-      color: var(--text-main);
-    }
-
-    .info-list {
-      list-style: none;
-    }
-
-    .info-list li {
-      padding: 12px 0;
-      border-bottom: 1px dashed var(--border-color);
-    }
-
-    .info-list li:last-child {
-      border-bottom: none;
-    }
-
-    .dm-notice {
-      background-color: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 6px;
-      padding: 12px 16px;
-      margin-top: 8px;
-      font-size: 0.95rem;
-    }
-
-    .btn-link {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 20px;
-      background-color: var(--accent);
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: background-color 0.2s;
-    }
-
-    .btn-link:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .contact-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background-color: #eef2ff;
-      border: 1px solid #c7d2fe;
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-top: 10px;
-      font-family: monospace, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: #1e1b4b;
-    }
-
-    .copy-btn {
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-family: inherit;
-      background-color: #ffffff;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 5px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .copy-btn:hover {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .footer {
-      margin-top: 36px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-color);
-      text-align: right;
-      color: var(--text-sub);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 600px) {
-      .container {
-        padding: 28px 20px;
-      }
-      h1 {
-        font-size: 1.25rem;
-      }
-      .contact-box {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d14">
+<title>サービス移行のお知らせ | 2026 - 2027</title>
+<style>
+:root {
+  --bg:#090b12;
+  --panel:#111521;
+  --panel2:#171d2c;
+  --text:#f5f6fa;
+  --sub:#a3aabd;
+  --accent:#5865f2;
+  --border:#252c3c;
+  --red:#ff626f;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,"Noto Sans JP",Arial,sans-serif;
+  line-height:1.8;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(100% - 36px,900px);margin:auto}
+nav {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.logo {font-weight:800;font-size:19px;letter-spacing:.5px}
+.logo span {color:#8290ff}
+.nav-label {font-size:12px;color:var(--sub)}
+.hero {
+  text-align:center;
+  padding:100px 15px 80px;
+  background:radial-gradient(ellipse at 50% 0%,#29316a55,transparent 65%);
+}
+.tag {
+  display:inline-block;
+  border:1px solid #5965ed77;
+  background:#5865f21c;
+  color:#aeb6ff;
+  padding:5px 14px;
+  border-radius:30px;
+  font-size:12px;
+  margin-bottom:25px;
+}
+.hero h1 {
+  font-size:clamp(29px,6vw,54px);
+  line-height:1.35;
+  letter-spacing:-1px;
+}
+.hero h1 span {color:#8290ff}
+.hero p {
+  color:var(--sub);
+  max-width:620px;
+  margin:22px auto 30px;
+  font-size:14px;
+}
+.date-box {
+  display:inline-block;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px 25px;
+}
+.date-box small {display:block;color:var(--sub)}
+.date-box strong {font-size:23px}
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:30px;
+}
+.time {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  width:75px;
+  padding:10px 4px;
+}
+.time strong {font-size:24px;display:block}
+.time span {font-size:10px;color:var(--sub)}
+section {padding:35px 0}
+.section-title {font-size:22px;margin-bottom:18px}
+.section-title span {color:#8290ff}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:25px;
+  margin-bottom:18px;
+}
+.warning {
+  border-left:4px solid var(--red);
+  background:#24151c;
+}
+.warning h3 {color:#ff8791;margin-bottom:10px}
+.card p {color:#c2c8d5;font-size:14px}
+.info-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.info-item {
+  padding:19px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.info-item small {color:var(--sub);display:block}
+.info-item strong {font-size:15px}
+.steps {display:grid;gap:12px}
+.step {
+  display:flex;
+  gap:17px;
+  align-items:flex-start;
+  background:var(--panel);
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.number {
+  background:#5865f2;
+  border-radius:9px;
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  flex-shrink:0;font-weight:bold;
+}
+.step p {font-size:13px;color:var(--sub)}
+.username {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  background:#090d19;
+  border:1px solid #35416d;
+  padding:15px;
+  border-radius:10px;
+  margin-top:14px;
+}
+.username strong {font-size:19px;letter-spacing:1px}
+button,.main-btn {
+  border:0;
+  background:var(--accent);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:13px;
+  transition:.2s;
+}
+button:hover,.main-btn:hover {background:#7180ff;transform:translateY(-2px)}
+.main-btn {
+  display:inline-block;
+  padding:15px 28px;
+  margin-top:18px;
+  font-size:15px;
+}
+.center {text-align:center}
+.migration {
+  background:linear-gradient(130deg,#171f46,#17172c);
+  border:1px solid #414c92;
+  text-align:center;
+  padding:35px 20px;
+  border-radius:16px;
+}
+.migration h2 {font-size:26px}
+.migration p {color:#c0c8ff;font-size:13px;margin-top:8px}
+footer {
+  border-top:1px solid var(--border);
+  margin-top:55px;
+  padding:30px 0;
+  color:var(--sub);
+  font-size:12px;
+  text-align:center;
+}
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:.7s;
+}
+.reveal.show {opacity:1;transform:translateY(0)}
+@media(max-width:600px) {
+  .hero {padding:75px 5px 55px}
+  .info-grid {grid-template-columns:1fr}
+  .card {padding:19px}
+  .username {flex-direction:column;align-items:stretch}
+  .username button {width:100%}
+}
+</style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <div class="date">2026年12月14日</div>
-      <h1>2026年から2027年へのDiscord継続およびサービス移行のお知らせ</h1>
-    </header>
 
-    <section>
-      <p>平素より格別のご高配を賜り、厚く御礼申し上げます。</p>
-      <p>
-        現在、Discordにおいては一定の条件を満たすことでアカウントが停止される仕様・運用となっております。
-        本件を受け、関係者との協議・検討を重ねた結果、<strong>2026年12月31日</strong>をもちまして、Discordから別サービスへ移行する運びとなりましたのでお知らせいたします。
-      </p>
+<nav class="container">
+  <div class="logo">SERVICE <span>NOTICE.</span></div>
+  <div class="nav-label">2026 → 2027</div>
+</nav>
 
-      <div class="highlight-box">
-        <strong>【重要】今後のDiscordサーバーおよび招待について</strong>
-        移行に伴い、今後のDiscordサーバーにつきましては<strong>全てのチャンネルを閉鎖</strong>いたします。<br>
-        また、現在すべてのサーバーにおいて新規招待を停止しております。皆様には多大なるご迷惑をおかけいたしますが、何卒ご理解賜りますようお願い申し上げます。
-      </div>
+<header class="hero">
+  <div class="tag">IMPORTANT ANNOUNCEMENT</div>
+  <h1>サービス移行の<br><span>お知らせ</span></h1>
+  <p>
+    2026年12月31日をもちまして、Discordでの活動を終了し、
+    新しいコミュニケーションサービスへ移行いたします。
+  </p>
+  <div class="date-box">
+    <small>移行期限 / MIGRATION DEADLINE</small>
+    <strong>2026.12.31</strong>
+  </div>
+  <div class="countdown" id="countdown">
+    <div class="time"><strong id="days">--</strong><span>日</span></div>
+    <div class="time"><strong id="hours">--</strong><span>時間</span></div>
+    <div class="time"><strong id="minutes">--</strong><span>分</span></div>
+    <div class="time"><strong id="seconds">--</strong><span>秒</span></div>
+  </div>
+</header>
 
-      <div class="info-card">
-        <h2>移行先サービスおよびDM継続のご案内</h2>
-        <ul class="info-list">
-          <li><strong>移行期限：</strong>2026年12月31日</li>
-          <li><strong>移行後のサービス名・登録先：</strong>Fluxer（https://fluxer.com/）</li>
-          <li>
-            <strong>新サービス ユーザー名（今後のご連絡先）：</strong>
-            <div class="contact-box">
-              <span id="username-text">lemon#5606</span>
-              <button type="button" class="copy-btn" onclick="copyUsername()">IDをコピー</button>
-            </div>
-            <div class="dm-notice">
-              今後とも私とDM（ダイレクトメッセージ）でのやり取りを続けたい方は、上記サービスにご登録のうえ、こちらのアカウントにて引き続きご連絡をお願いいたします。
-            </div>
-          </li>
-          <li>
-            <strong>サービス登録・アクセスURL：</strong><br>
-            <a href="https://fluxer.com/" target="_blank" rel="noopener noreferrer" class="btn-link">
-              https://fluxer.com/ へ移動して登録する
-            </a>
-          </li>
-        </ul>
-      </div>
+<main class="container">
 
-      <p>
-        本決定は関係者との検討案に基づき策定されたものです。移行期間中はご不便をおかけいたしますが、今後とも変わらぬお付き合いのほど、よろしくお願い申し上げます。
-      </p>
-    </section>
+<section class="reveal">
+  <h2 class="section-title"><span>01.</span> お知らせ</h2>
+  <div class="card">
+    <p>
+      平素よりご利用いただき、誠にありがとうございます。
+      関係者との協議・検討の結果、今後の連絡環境を見直し、
+      DiscordからFluxerへのサービス移行を実施することとなりました。
+    </p>
+  </div>
+  <div class="card warning">
+    <h3>重要：Discordサーバーについて</h3>
+    <p>
+      移行に伴い、Discordサーバー内のすべてのチャンネルを閉鎖する予定です。
+      また、現在すべてのサーバーで新規招待を停止しております。
+    </p>
+  </div>
+</section>
 
-    <footer class="footer">
-      運営・関係者一同
-    </footer>
-  </main>
+<section class="reveal">
+  <h2 class="section-title"><span>02.</span> 移行情報</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <small>移行期限</small>
+      <strong>2026年12月31日</strong>
+    </div>
+    <div class="info-item">
+      <small>移行先サービス</small>
+      <strong>Fluxer</strong>
+    </div>
+    <div class="info-item">
+      <small>旧サービス</small>
+      <strong>Discord</strong>
+    </div>
+    <div class="info-item">
+      <small>新サービス</small>
+      <strong>Fluxer</strong>
+    </div>
+  </div>
+</section>
 
-  <script>
-    function copyUsername() {
-      const text = document.getElementById("username-text").innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const btn = document.querySelector(".copy-btn");
-        const originalText = btn.innerText;
-        btn.innerText = "コピーしました！";
-        setTimeout(() => {
-          btn.innerText = originalText;
-        }, 2000);
-      });
+<section class="reveal">
+  <h2 class="section-title"><span>03.</span> 移行手順</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="number">1</div>
+      <div><strong>Fluxerにアクセス</strong><p>下記の公式サイトを開きます。</p></div>
+    </div>
+    <div class="step">
+      <div class="number">2</div>
+      <div><strong>アカウントを登録</strong><p>Fluxerの案内に従ってアカウントを作成します。</p></div>
+    </div>
+    <div class="step">
+      <div class="number">3</div>
+      <div><strong>ユーザーを検索</strong><p>下記のユーザー名を使用して検索してください。</p></div>
+    </div>
+    <div class="step">
+      <div class="number">4</div>
+      <div><strong>DMで連絡</strong><p>フレンド追加後、引き続きDMをご利用いただけます。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <h2 class="section-title"><span>04.</span> 今後の連絡先</h2>
+  <div class="card">
+    <p>今後もDMでのやり取りを希望される方は、以下のアカウントへご連絡ください。</p>
+    <div class="username">
+      <strong id="username">lemon#5606</strong>
+      <button onclick="copyID()">IDをコピー</button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="migration">
+    <h2>新しい環境でお会いしましょう。</h2>
+    <p>今後の連絡はFluxerにてお願いいたします。</p>
+    <a class="main-btn" href="https://fluxer.com/" target="_blank" rel="noopener noreferrer">
+      Fluxer公式サイトへ →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    SERVICE NOTICE 2026 - 2027<br>
+    運営・関係者一同
+  </div>
+</footer>
+
+<script>
+const deadline = new Date("2026-12-31T23:59:59+09:00").getTime();
+
+function updateCountdown() {
+  const diff = deadline - Date.now();
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<div class='date-box'>移行期限を迎えました</div>";
+    return;
+  }
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
+  document.getElementById("hours").textContent =
+    Math.floor(diff / 3600000) % 24;
+  document.getElementById("minutes").textContent =
+    Math.floor(diff / 60000) % 60;
+  document.getElementById("seconds").textContent =
+    Math.floor(diff / 1000) % 60;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function copyID() {
+  const id = document.getElementById("username").textContent;
+  const btn = document.querySelector(".username button");
+  navigator.clipboard.writeText(id).then(() => {
+    btn.textContent = "コピーしました！";
+    setTimeout(() => btn.textContent = "IDをコピー", 2000);
+  }).catch(() => {
+    window.prompt("ユーザー名をコピーしてください", id);
+  });
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
     }
-  </script>
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
