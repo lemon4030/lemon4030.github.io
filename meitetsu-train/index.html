@@ -186,6 +186,8 @@
     margin: 0 0 10px; font-size: .95rem; line-height: 1.75; text-align: left;
   }
   .tn-notice-card p:last-of-type { margin-bottom: 0; }
+  .tn-notice-card ul { margin: 0 0 12px; padding-left: 1.25rem; text-align: left; }
+  .tn-notice-card li { margin: 0 0 7px; font-size: .9rem; line-height: 1.6; }
   .tn-notice-close {
     margin-top: 18px; min-width: 180px; min-height: 48px; padding: 12px 28px;
     font-size: 1rem; border-radius: 999px;
@@ -250,6 +252,23 @@
     box-shadow: 0 4px 16px rgba(224, 168, 0, .16);
   }
   .tn-caution strong { display: block; font-size: .97rem; margin-bottom: 2px; color: #5a3f00; letter-spacing: .02em; }
+  .tn-temp {
+    background: linear-gradient(180deg, #fff 0%, #fff8f5 100%); border: 1px solid #f2c9be;
+    border-left: 6px solid var(--brand); border-radius: var(--radius); padding: 16px 18px;
+    margin: 0 0 16px; box-shadow: var(--shadow-sm);
+  }
+  .tn-temp h2 { margin: 0 0 4px; color: var(--brand-deep); font-size: 1.08rem; }
+  .tn-temp-intro { margin: 0 0 12px; color: var(--sub); font-size: .88rem; }
+  .tn-temp-day { margin-top: 12px; }
+  .tn-temp-day h3 { margin: 0 0 6px; font-size: .93rem; color: var(--navy); }
+  .tn-temp-row {
+    display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 8px;
+    align-items: center; background: #fff; border: 1px solid var(--line-soft);
+    border-radius: 10px; padding: 9px 11px; margin-top: 6px; font-size: .88rem;
+  }
+  .tn-temp-row strong { color: var(--brand-deep); }
+  .tn-temp-note { margin: 12px 0 0; color: var(--sub); font-size: .8rem; }
+  .tn-temp a { color: var(--brand-deep); font-weight: 700; }
   footer {
     max-width: 1280px; margin: 0 auto; padding: 12px clamp(14px, 3.5vw, 48px) 30px;
     font-size: .78rem; color: var(--sub); text-align: center;
@@ -518,6 +537,8 @@
     .tn-filters select { font-size: 16px; min-height: 44px; }
     .tn-examples button { min-height: 40px; }
     .notice { padding: 12px 14px; font-size: .85rem; }
+    .tn-temp { padding: 13px; }
+    .tn-temp-row { grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: .82rem; }
     /* 駅間検索: 乗車駅・降車駅を横並び、条件は2列、検索ボタンは全幅 */
     .tn-seg-search { padding: 14px; }
     .tn-seg-title .tn-seg-sub { display: block; margin-left: 0; margin-top: 2px; }
@@ -572,8 +593,14 @@
 <div class="tn-notice-popup" id="tnNoticePopup" role="dialog" aria-modal="true" aria-labelledby="tnNoticeTitle" hidden>
   <div class="tn-notice-card">
     <h2 id="tnNoticeTitle">注意事項</h2>
-    <p>当サイトは高校生が管理しております。また、搭載（掲載）と実際の乗り換えが表示されない場合がございます。</p>
-    <p>列車番号を調べたいとき用に、ご閲覧をお願いします。</p>
+    <p>このサイトは高校生が個人で管理する非公式サイトです。名古屋鉄道株式会社とは関係ありません。</p>
+    <ul>
+      <li>電車番号・時刻は、2026年3月14日改正の時刻表をもとにした参考情報です。</li>
+      <li>遅延・運休・当日の変更や、実際に乗り換えできるかどうかは反映されない場合があります。</li>
+      <li>両数表示は目安です。実際の編成と異なることがあります。</li>
+      <li>臨時列車欄には、公式発表された情報の一部のみ掲載しています。</li>
+    </ul>
+    <p>乗車前に<a href="https://www.meitetsu.co.jp/train/timetable/" target="_blank" rel="noopener noreferrer">公式時刻表</a>と<a href="https://top.meitetsu.co.jp/em/" target="_blank" rel="noopener noreferrer">運行情報</a>をご確認ください。このサイトは列車番号を調べる際の参考としてご利用ください。</p>
     <button type="button" class="primary tn-notice-close" id="tnNoticeClose">閉じる</button>
   </div>
 </div>
@@ -630,9 +657,24 @@
 
 <main>
   <div class="tn-caution" role="note">
-    <strong>列車番号に注意</strong>
-    列車番号は（2026年3月14日改正・2026年最新版）のものを表示しております。現日時と始発・終電時刻が違う場合があります。違うと判定したものは当管理者が内容を修正します。両数（例：6両・6両または8両）は目安表示です。
+    <strong>ご利用前にご確認ください</strong>
+    通常ダイヤは2026年3月14日改正の時刻表を基準にしています。遅延・運休・当日の変更や、実際に乗り換えできるかどうかは反映されない場合があります。両数は目安です。乗車前に公式情報をご確認ください。
   </div>
+  <section class="tn-temp" aria-labelledby="tnTempTitle">
+    <h2 id="tnTempTitle">臨時列車情報｜愛知県国際展示場イベント</h2>
+    <p class="tn-temp-intro">中部国際空港駅発・金山行の臨時列車が、2026年12月27日（日）・28日（月）に運転されます。</p>
+    <div class="tn-temp-day">
+      <h3>2026年12月27日（日）</h3>
+      <div class="tn-temp-row"><strong>中部国際空港 20:03発</strong><span>神宮前 20:44着</span><span>金山 20:47着</span><span>快速急行・金山行</span></div>
+      <div class="tn-temp-row"><strong>中部国際空港 20:33発</strong><span>神宮前 21:14着</span><span>金山 21:17着</span><span>快速急行・金山行</span></div>
+    </div>
+    <div class="tn-temp-day">
+      <h3>2026年12月28日（月）</h3>
+      <div class="tn-temp-row"><strong>中部国際空港 21:03発</strong><span>神宮前 21:44着</span><span>金山 21:47着</span><span>快速急行・金山行</span></div>
+      <div class="tn-temp-row"><strong>中部国際空港 21:33発</strong><span>神宮前 22:14着</span><span>金山 22:17着</span><span>快速急行・金山行</span></div>
+    </div>
+    <p class="tn-temp-note">イベントの開催状況などにより時刻が変更される場合があります。お出かけ前に<a href="https://www.meitetsu.co.jp/train/temporary/1289594_9594.html" target="_blank" rel="noopener noreferrer">名鉄公式のお知らせ</a>で最新情報をご確認ください。</p>
+  </section>
   <div class="tn-search">
     <div class="tn-input-wrap">
       <input type="text" id="tnInput" inputmode="text" autocomplete="off" autocapitalize="characters"
@@ -727,9 +769,9 @@
   <div id="segResults" class="seg-results"></div>
   <div id="tnResults"></div>
   <div class="notice" id="tnNotice">
-    <strong>出典と免責について</strong><br>
-    本ページは名古屋鉄道株式会社（名鉄）の公式サイトではありません。表示している駅名・時刻・列車種別・電車番号は、名鉄公式「路線別時刻表」（2026年3月14日改正・2026年最新版）のPDFに掲載された運行事実をもとに、本サイト独自の検索形式に再構成したものです。公式PDFの画像・ロゴ・文章・レイアウトを転載したものではありません。<br>
-    臨時列車・運休・ダイヤ乱れなどは反映されません。時刻は秒を切り捨てた表示です。両数は公式PDFに編成の記載がないため、種別・路線・時間帯から推定した目安です（「〇両」「〇両または〇両（目安）」と表示）。実際の編成・増結・解結・運用変更により異なる場合があります。正確な情報は
+    <strong>このページの情報について</strong><br>
+    このページは名古屋鉄道株式会社の公式サイトではありません。駅名・時刻・種別・列車番号は、公式「路線別時刻表」（2026年3月14日改正）をもとに、独自の形式で掲載しています。公式PDFの画像・文章・レイアウトは転載していません。<br>
+    通常の検索結果には、臨時列車・運休・ダイヤの乱れを反映していません。臨時列車欄も、公式発表の一部のみです。時刻は秒を切り捨てて表示し、両数は目安として推定しています。実際の運行や乗り換えと異なる場合があります。乗車前に
     <a href="https://www.meitetsu.co.jp/train/timetable/" target="_blank" rel="noopener">公式の路線別時刻表</a>および
     <a href="https://top.meitetsu.co.jp/em/" target="_blank" rel="noopener">名鉄公式の運行情報</a>をご確認ください。
   </div>
@@ -1323,6 +1365,9 @@
       meta.textContent = '電車番号を入力して「検索」を押してください。';
       return;
     }
+    // 電車番号検索を実行したら、駅間検索の結果を消す
+    $('segResults').replaceChildren();
+    $('segMeta').textContent = '';
     box.innerHTML = '<div class="tn-loading">時刻表データを読み込んでいます…</div>';
     try {
       await tnLoadData();
@@ -1713,6 +1758,9 @@
   async function tnRunSegSearch() {
     const box = $('segResults');
     const meta = $('segMeta');
+    // 駅間検索を実行したら、電車番号検索の結果を消す
+    $('tnResults').replaceChildren();
+    $('tnMeta').textContent = '';
     box.replaceChildren();
     try {
       await tnLoadData();
