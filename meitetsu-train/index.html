@@ -577,6 +577,29 @@
     .tn-search .tn-go { padding: 10px 16px; }
     .seg-field { flex-basis: 44%; }
   }
+
+  /* ===== 運行シミュレーター / 路線図 ===== */
+  .tn-live-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:var(--shadow-sm)}
+  .tn-live-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .tn-live-head h2{margin:0;color:var(--navy-2);font-size:1.12rem}
+  .tn-live-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:14px 0}
+  .tn-live-controls label{display:flex;flex-direction:column;gap:4px;font-size:.76rem;font-weight:800;color:var(--sub)}
+  .tn-live-controls select,.tn-live-controls input,.tn-live-controls button{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;color:var(--text);font:inherit}
+  .tn-live-controls button{font-weight:800;cursor:pointer}
+  .tn-live-controls button.primary{color:#fff}
+  .tn-live-clock{font-size:1.65rem;font-weight:900;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+  .tn-live-map-wrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:14px;background:linear-gradient(180deg,#fbfdff,#f0f4fa);padding:8px}
+  .tn-live-map{display:block;width:100%;min-width:680px;height:auto}
+  .tn-live-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--sub);margin:9px 0}
+  .tn-live-legend span{display:inline-flex;align-items:center;gap:5px}
+  .tn-live-dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#d71920}
+  .tn-live-trains{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:12px}
+  .tn-live-train{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:9px 11px;font-size:.82rem}
+  .tn-live-train strong{font-size:.95rem}
+  .tn-live-empty{padding:18px;text-align:center;color:var(--sub);background:#f7f9fc;border-radius:10px}
+  .tn-live-disclaimer{font-size:.76rem;color:var(--sub);margin-top:10px;line-height:1.6}
+  @media(max-width:760px){.tn-live-panel{padding:13px}.tn-live-controls label{flex:1 1 42%}.tn-live-controls select,.tn-live-controls input{width:100%}.tn-live-clock{font-size:1.4rem}}
+
 </style>
 </head>
 <body>
@@ -675,6 +698,30 @@
     </div>
     <p class="tn-temp-note">イベントの開催状況などにより時刻が変更される場合があります。お出かけ前に<a href="https://www.meitetsu.co.jp/train/temporary/1289594_9594.html" target="_blank" rel="noopener noreferrer">名鉄公式のお知らせ</a>で最新情報をご確認ください。</p>
   </section>
+
+  <section class="tn-live-panel" aria-labelledby="tnLiveTitle">
+    <div class="tn-live-head">
+      <h2 id="tnLiveTitle">列車運行シミュレーター・路線図</h2>
+      <span class="badge" style="font-size:.75rem;font-weight:800;color:#0f6b3a;background:#e6f7ed;padding:5px 10px;border-radius:999px">ダイヤ連動・推定表示</span>
+    </div>
+    <p class="tn-hint">時刻表データを読み込み、選択した路線・方向の列車を列車番号と発着時刻に合わせて路線図上に表示します。</p>
+    <div class="tn-live-controls">
+      <label>路線・運行区間<select id="tnLiveRoute"><option value="">データ読み込み後に選択</option></select></label>
+      <label>曜日<select id="tnLiveDay"><option value="auto">今日</option><option value="weekday">平日</option><option value="holiday">土・休日</option></select></label>
+      <label>表示時刻<input id="tnLiveTime" type="time" step="60"></label>
+      <label>再生速度<select id="tnLiveSpeed"><option value="1">1倍</option><option value="5">5倍</option><option value="15">15倍</option><option value="60">60倍</option></select></label>
+      <button type="button" class="primary" id="tnLiveLoad">路線図を表示</button>
+      <button type="button" id="tnLivePlay">▶ 再生</button>
+      <button type="button" id="tnLiveNow">⏱ 現在時刻に追従中</button>
+    </div>
+    <div class="tn-live-clock" id="tnLiveClock">--:--:--</div>
+    <div class="tn-live-map-wrap"><svg id="tnLiveSvg" class="tn-live-map" viewBox="0 0 900 230" role="img" aria-label="時刻表に基づく列車位置路線図"></svg></div>
+    <div class="tn-live-legend"><span><i class="tn-live-dot"></i>走行中</span><span>● 駅</span><span>◆ 停車中</span></div>
+    <div id="tnLiveSummary" class="tn-live-empty">「路線図を表示」を押すと、時刻表データを読み込みます。</div>
+    <div id="tnLiveTrains" class="tn-live-trains"></div>
+    <p class="tn-live-disclaimer">この表示は2026年3月14日改正の時刻表から計算したシミュレーションです。GPS等による実車位置ではなく、遅延・運休・臨時変更も自動反映されません。列車位置は時刻表の駅間時刻を直線補間した推定位置です。実際の運行情報は名鉄公式情報をご確認ください。</p>
+  </section>
+
   <div class="tn-search">
     <div class="tn-input-wrap">
       <input type="text" id="tnInput" inputmode="text" autocomplete="off" autocapitalize="characters"
@@ -1889,6 +1936,215 @@
     sel.value = dv && [...sel.options].some(o => o.value === dv) ? dv : '';
     tnRunSegSearch();
   }
+
+
+
+  // ===== 時刻表連動・路線図運行シミュレーター =====
+  let tnLiveTimer = null;
+  let tnLiveMinute = null;
+  let tnLiveModels = [];
+  let tnLiveRouteGroups = [];
+  let tnLivePlaying = false;
+  let tnLiveFollowNow = true;
+
+  function tnLiveToMin(v) {
+    if (!v) return null;
+    const m = String(v).match(/^(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    let h = Number(m[1]);
+    if (h < 4) h += 24;
+    return h * 60 + Number(m[2]);
+  }
+  function tnLiveFmt(min, seconds=false) {
+    let n = Math.floor(min);
+    while (n < 240) n += 1440;
+    const h = Math.floor(n / 60) % 24, m = n % 60;
+    return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + (seconds ? ':' + String(Math.floor((min % 1) * 60)).padStart(2,'0') : '');
+  }
+  function tnLiveDay() {
+    const v = $('tnLiveDay').value;
+    return v === 'auto' ? tnTodayDayType() : v;
+  }
+  function tnLiveBuildRoutes() {
+    const previousKey = tnLiveRouteGroups[Number($('tnLiveRoute').value)]?.key || '';
+    const map = new Map();
+    tnData.forEach((g, gi) => {
+      if (!g || !Array.isArray(g.trains) || !Array.isArray(g.stations)) return;
+      const line = String(g.line || '路線不明');
+      const key = [line, g.direction || '', g.daytype || ''].join('|');
+      if (!map.has(key)) map.set(key, {key, line, direction:g.direction || '', daytype:g.daytype || '', groups:[]});
+      map.get(key).groups.push({g,gi});
+    });
+    tnLiveRouteGroups = Array.from(map.values()).filter(x => x.groups.some(z => z.g.trains.length));
+    const sel = $('tnLiveRoute');
+    sel.replaceChildren();
+    tnLiveRouteGroups.forEach((r,i) => {
+      const o = document.createElement('option');
+      o.value = String(i);
+      o.textContent = tnDisplayLine(r.line) + ' ・ ' + (r.direction === 'down' ? '下り' : '上り') + ' ・ ' + (r.daytype === 'weekday' ? '平日' : '土休日');
+      sel.append(o);
+    });
+    const keep = tnLiveRouteGroups.findIndex(x => x.key === previousKey);
+    const wanted = tnLiveDay();
+    const first = tnLiveRouteGroups.findIndex(x => x.daytype === wanted);
+    if (keep >= 0) sel.value = String(keep);
+    else if (first >= 0) sel.value = String(first);
+  }
+  function tnLiveGetModels(route) {
+    const hits = [];
+    route.groups.forEach(({g,gi}) => (g.trains || []).forEach(t => hits.push({g,gi,t})));
+    const chains = tnBuildChains(hits);
+    const out = [];
+    chains.forEach(chain => {
+      try {
+        const model = tnBuildModel(chain);
+        if (!model.rows || model.rows.length < 2) return;
+        const rows = model.rows.map(r => ({...r, arrMin:tnLiveToMin(r.arr), depMin:tnLiveToMin(r.dep)}));
+        const valid = rows.filter(r => r.arrMin !== null || r.depMin !== null);
+        if (valid.length < 2) return;
+        out.push({chain, model, rows, num:chain[0].t.n, type:chain[0].t.ty || '種別不明', dest:model.dest || chain[chain.length-1].t.de || '', line:route.line});
+      } catch(e) {}
+    });
+    return out;
+  }
+  function tnLivePosition(train, now) {
+    const rows = train.rows;
+    for (let i=0;i<rows.length-1;i++) {
+      const a=rows[i], b=rows[i+1];
+      const start=a.depMin !== null ? a.depMin : a.arrMin;
+      const end=b.arrMin !== null ? b.arrMin : b.depMin;
+      if (start === null || end === null || end < start) continue;
+      if (now >= start && now <= end) {
+        const ratio = end === start ? 1 : Math.max(0,Math.min(1,(now-start)/(end-start)));
+        return {index:i, ratio, from:a.name, to:b.name, stopped:Math.abs(now-start)<0.01 && a.arrMin !== null && a.depMin !== null && a.depMin > a.arrMin};
+      }
+    }
+    const first=rows.find(r=>r.depMin !== null || r.arrMin !== null);
+    const last=[...rows].reverse().find(r=>r.arrMin !== null || r.depMin !== null);
+    if (!first || !last) return null;
+    const st=first.depMin !== null?first.depMin:first.arrMin;
+    const en=last.arrMin !== null?last.arrMin:last.depMin;
+    if (now < st || now > en) return null;
+    return null;
+  }
+  function tnLiveDraw() {
+    const svg=$('tnLiveSvg'), summary=$('tnLiveSummary'), list=$('tnLiveTrains');
+    if (!tnLiveModels.length) {
+      svg.replaceChildren(); summary.textContent='この路線・曜日の列車データがありません。';
+      list.replaceChildren(); return;
+    }
+    const route=tnLiveRouteGroups[Number($('tnLiveRoute').value)];
+    const base=tnLiveModels.reduce((a,b)=>a.rows.length>=b.rows.length?a:b);
+    const stationNames=base.rows.map(r=>r.name);
+    const W=Math.max(900,stationNames.length*92+80), H=250, left=45, right= W-45, y=100;
+    const xAt=i=>left+(stationNames.length<=1?0:i/(stationNames.length-1))*(right-left);
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.replaceChildren();
+    const ns='http://www.w3.org/2000/svg';
+    const add=(tag,attrs,parent=svg,txt='')=>{const e=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>e.setAttribute(k,v));if(txt)e.textContent=txt;parent.append(e);return e;};
+    add('line',{x1:left,y1:y,x2:right,y2:y,stroke:'#c51d2a','stroke-width':8,'stroke-linecap':'round'});
+    stationNames.forEach((name,i)=>{
+      const x=xAt(i); add('circle',{cx:x,cy:y,r:6,fill:'#fff',stroke:'#9c0e16','stroke-width':3});
+      add('text',{x,y:y+27,'text-anchor':'middle','font-size':Math.min(13,Math.max(9,1300/stationNames.length)),fill:'#24364b'},name);
+    });
+    const now=tnLiveMinute;
+    let active=0, stopped=0;
+    const cards=[];
+    tnLiveModels.forEach((t,ti)=>{
+      const pos=tnLivePosition(t,now); if(!pos)return;
+      const i=Math.min(pos.index,t.rows.length-2);
+      const a=t.rows[i],b=t.rows[i+1];
+      const xa=stationNames.indexOf(a.name), xb=stationNames.indexOf(b.name);
+      const x=xa>=0&&xb>=0 ? xAt(xa)+(xAt(xb)-xAt(xa))*pos.ratio : left+(ti%Math.max(1,stationNames.length-1))/(Math.max(1,stationNames.length-1))*(right-left);
+      const yy=y+(ti%5-2)*19;
+      const isStop=pos.stopped;
+      if(isStop) stopped++; else active++;
+      add('line',{x1:x,y1:y,x2:x,y2:yy,stroke:'#8796a8','stroke-width':1,'stroke-dasharray':'3 3'});
+      add('circle',{cx:x,cy:yy,r:11,fill:isStop?'#f0a500':'#d71920',stroke:'#fff','stroke-width':2});
+      add('text',{x,y:yy-16,'text-anchor':'middle','font-size':12,'font-weight':800,fill:'#18283a'},String(t.num));
+      cards.push({t,pos,isStop});
+    });
+    add('text',{x:left,y:25,fill:'#52647a','font-size':13},tnDisplayLine(route.line)+' ・ '+(route.direction==='down'?'下り':'上り'));
+    summary.textContent=tnLiveFmt(now)+' 時点：走行中 '+active+'本 / 駅停車中 '+stopped+'本（この路線・方向・曜日の表示対象）';
+    list.replaceChildren();
+    cards.slice(0,80).forEach(({t,pos,isStop})=>{
+      const card=document.createElement('div');card.className='tn-live-train';
+      const strong=document.createElement('strong');strong.textContent=String(t.num)+'　'+t.type;
+      const line=document.createElement('div');line.textContent=pos.from+(isStop?' に停車中':' → '+pos.to);
+      const dest=document.createElement('div');dest.textContent=(t.dest?tnDestNorm(t.dest,tnStationNames)+'行':'行先不明')+' ・ '+(isStop?'停車':'走行中');
+      card.append(strong,line,dest);list.append(card);
+    });
+    if (!cards.length) { const d=document.createElement('div');d.className='tn-live-empty';d.textContent='この時刻に運行中の列車はありません。時刻を変更して確認できます。';list.append(d); }
+  }
+  async function tnLiveLoad() {
+    $('tnLiveSummary').textContent='時刻表データを読み込んでいます…';
+    try {
+      await tnLoadData();
+      tnLiveBuildRoutes();
+      const route=tnLiveRouteGroups[Number($('tnLiveRoute').value)] || tnLiveRouteGroups.find(x=>x.daytype===tnLiveDay());
+      if (!route) throw new Error('対象の路線データがありません');
+      const idx=tnLiveRouteGroups.indexOf(route); $('tnLiveRoute').value=String(idx);
+      tnLiveModels=tnLiveGetModels(route);
+      // 初期表示は端末の現在時刻に合わせる
+      tnLiveFollowNow = true;
+      tnLiveUpdateFromSystemClock();
+      tnLiveDraw();
+    } catch(e) { $('tnLiveSummary').textContent='路線図を読み込めませんでした：'+(e.message||e); }
+  }
+  function tnLiveUpdateFromSystemClock() {
+    const d = new Date(); // ブラウザ/端末のローカル時刻（日本設定なら日本時間）
+    let h = d.getHours();
+    if (h < 4) h += 24;
+    tnLiveMinute = h * 60 + d.getMinutes() + d.getSeconds() / 60;
+    $('tnLiveTime').value = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+    $('tnLiveClock').textContent = tnLiveFmt(tnLiveMinute, true);
+  }
+  function tnLiveSetNow() {
+    tnLiveFollowNow = true;
+    if (tnLivePlaying) {
+      tnLivePlaying = false;
+      if (tnLiveTimer) clearInterval(tnLiveTimer);
+      $('tnLivePlay').textContent = '▶ 再生';
+    }
+    tnLiveUpdateFromSystemClock();
+    $('tnLiveNow').textContent = '⏱ 現在時刻に追従中';
+    tnLiveDraw();
+  }
+  $('tnLiveLoad').addEventListener('click',tnLiveLoad);
+  $('tnLiveRoute').addEventListener('change',()=>{if(tnData)tnLiveLoad();});
+  $('tnLiveDay').addEventListener('change',()=>{if(tnData){tnLiveBuildRoutes();tnLiveLoad();}});
+  $('tnLiveTime').addEventListener('change',()=>{
+    tnLiveFollowNow = false;
+    $('tnLiveNow').textContent = '⏱ 現在時刻に戻す';
+    tnLiveMinute=tnLiveToMin($('tnLiveTime').value);
+    tnLiveDraw();
+  });
+  $('tnLiveNow').addEventListener('click',tnLiveSetNow);
+  $('tnLivePlay').addEventListener('click',()=>{
+    tnLivePlaying=!tnLivePlaying;
+    if (tnLivePlaying) {
+      tnLiveFollowNow = false;
+      $('tnLiveNow').textContent = '⏱ 現在時刻に戻す';
+    }
+    $('tnLivePlay').textContent=tnLivePlaying?'Ⅱ 一時停止':'▶ 再生';
+    if(tnLiveTimer)clearInterval(tnLiveTimer);
+    if(tnLivePlaying)tnLiveTimer=setInterval(()=>{
+      const speed=Number($('tnLiveSpeed').value)||1;
+      tnLiveMinute+=speed/60;
+      if(tnLiveMinute>=1680)tnLiveMinute=240;
+      $('tnLiveTime').value=tnLiveFmt(tnLiveMinute);
+      $('tnLiveClock').textContent=tnLiveFmt(tnLiveMinute,true);
+      tnLiveDraw();
+    },1000);
+  });
+  // 通常時は実時間に毎秒同期。手動時刻/早送り再生中はその操作を優先する。
+  setInterval(()=>{
+    if (tnLiveFollowNow && !tnLivePlaying && tnLiveModels.length) {
+      tnLiveUpdateFromSystemClock();
+      tnLiveDraw();
+    } else if (tnLiveMinute!==null) {
+      $('tnLiveClock').textContent=tnLiveFmt(tnLiveMinute,true);
+    }
+  },1000);
 
 
   // 例ボタン
